@@ -1,0 +1,244 @@
+<!-- CERELI INTRO GATE: paste this whole block near the TOP of the page -->
+<div class="crl-gate" role="dialog" aria-modal="true" aria-label="Portfolio intro">
+  <header class="crl-top">
+    <span data-crl="brand"></span>
+    <button type="button" class="crl-skip" data-crl-exit="skip">Skip intro</button>
+  </header>
+  <div class="crl-center">
+    <div class="crl-mask"><div class="crl-logo" data-crl="logo">Portfolio</div></div>
+    <p class="crl-tag" data-crl="tagline"></p>
+    <div class="crl-sign" data-crl="sign" aria-hidden="true"></div>
+    <div class="crl-actions">
+      <button type="button" class="crl-btn crl-main" data-crl-exit="enter">Enter the site</button>
+      <button type="button" class="crl-btn crl-music" data-crl-exit="sound" hidden>Enter with sound</button>
+      <button type="button" class="crl-btn" data-crl-exit="calm">Calm mode</button>
+    </div>
+  </div>
+  <footer class="crl-foot" data-crl="footer"></footer>
+  <div class="crl-bar" aria-hidden="true"></div>
+  <div class="crl-wipe" aria-hidden="true"></div>
+</div>
+<style>
+/* ===== CUSTOMIZE: look and speed ===== */
+.crl-gate, .crl-replay, .crl-sound {
+  --crl-ink: #912200;
+  --crl-blush: #f9e0e8;
+  --crl-mist: #e6e8da;
+  --crl-font: "Libre Baskerville", Baskerville, Georgia, serif;
+  --crl-script: "Snell Roundhand", "Segoe Script", "Dancing Script", cursive;
+  --crl-speed: 1;                 /* intro timing: 0.7 faster, 1.4 slower */
+  --crl-ease: cubic-bezier(.76, 0, .24, 1);
+  --crl-soft: cubic-bezier(.22, 1, .36, 1);
+}
+/* ===================================== */
+.crl-gate {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--crl-mist);
+  color: var(--crl-ink); font-family: var(--crl-font); font-style: italic; font-weight: 400; text-align: center;
+  animation: crl-failsafe 0s 9s forwards;   /* runs only if JS never takes over */
+}
+.crl-gate.crl-js { animation: none; }
+.crl-gate *, .crl-gate *::before { box-sizing: border-box; }
+.crl-gate [hidden], .crl-gate[hidden] { display: none !important; }
+.crl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: clamp(14px, 1.6vw, 18px); }
+.crl-gate button, .crl-replay, .crl-sound {
+  font: italic 400 clamp(14px, 1.5vw, 16px)/1.2 var(--crl-font);
+  min-height: 44px; min-width: 44px; padding: 10px 22px; margin: 0;
+  border: 1.5px solid var(--crl-ink); border-radius: 999px; box-shadow: none;
+  background: transparent; color: var(--crl-ink);
+  text-transform: none; letter-spacing: 0; cursor: pointer;
+}
+.crl-gate button.crl-skip { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; padding-inline: 8px; }
+.crl-gate button.crl-main { background: var(--crl-ink); color: var(--crl-blush); }
+.crl-gate button.crl-btn { font-style: normal; }
+.crl-gate button:focus-visible, .crl-replay:focus-visible, .crl-sound:focus-visible { outline: 3px solid var(--crl-ink); outline-offset: 3px; }
+.crl-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(8px, 2.5vmin, 24px); }
+.crl-mask { overflow: hidden; padding: .1em .2em; font-size: clamp(3rem, 15vmin, 8.5rem); line-height: 1.2; }
+.crl-logo { animation: crl-rise calc(var(--crl-speed) * 1.2s) calc(var(--crl-speed) * .2s) var(--crl-ease) both; }
+.crl-logo img { display: block; max-width: min(70vw, 460px); max-height: 24vh; height: auto; margin: auto; }
+.crl-gate .crl-tag { margin: 0; font-size: clamp(1rem, 3.2vmin, 1.5rem); line-height: 1.5; animation: crl-up calc(var(--crl-speed) * .9s) calc(var(--crl-speed) * 1.1s) var(--crl-soft) both; }
+.crl-gate .crl-logo, .crl-gate .crl-tag { font-family: var(--crl-font); font-style: italic; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.crl-sign { font-family: var(--crl-script); font-weight: 400; font-size: clamp(1.6rem, 6.4vmin, 3.2rem); line-height: 1.5; padding: 0 .3em; transform: rotate(-4deg); animation: crl-draw calc(var(--crl-speed) * 1.3s) calc(var(--crl-speed) * 1.7s) ease-in-out both; }
+.crl-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; animation: crl-up calc(var(--crl-speed) * .8s) calc(var(--crl-speed) * 2.6s) var(--crl-soft) both; }
+.crl-foot { font-size: clamp(11px, 1.4vw, 14px); line-height: 1.6; }
+.crl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--crl-ink); transform: scaleX(0); transform-origin: left; }
+.crl-wipe { position: absolute; inset: 0; background: var(--crl-ink); transform: translateY(101%); pointer-events: none; }
+.crl-gate.crl-wiping .crl-wipe { transform: translateY(0); transition: transform .7s var(--crl-ease); }
+.crl-gate.crl-leaving { transform: translateY(-100%); transition: transform .8s var(--crl-ease); }
+.crl-gate.crl-fading { opacity: 0; transition: opacity .6s ease; }
+html.crl-lock, html.crl-lock body { overflow: hidden !important; }
+.crl-sound { position: fixed; z-index: 99999; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); background: var(--crl-mist); }
+@media (max-height: 500px) {
+  .crl-center { gap: 4px; }
+  .crl-mask { font-size: 2.5rem; }
+  .crl-sign { font-size: 1.28rem; }
+  .crl-foot { display: none; }
+}
+@keyframes crl-failsafe { to { visibility: hidden; } }
+@keyframes crl-rise { from { transform: translateY(125%); } to { transform: none; } }
+@keyframes crl-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes crl-draw { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -10% -20% 0); } }
+@keyframes crl-fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .crl-gate { display: none !important; } }
+</style>
+<script>
+(function () {
+  "use strict";
+  /* ===== CUSTOMIZE: content and behaviour ===== */
+  var CONFIG = {
+    BRAND: "Portfolio",
+    LOGO_URL: "",            // image address; empty = show BRAND as text
+    TAGLINE: "Think beyond ordinary",
+    SIGNATURE: "with love, Cereli",
+    FOOTER: "Creative Designer & Visual Storyteller | Cebu Philippines",
+    MUSIC_URL: "",           // your MP3 address; empty = no sound button
+    AUTO_MODE: false,        // true = closes by itself
+    AUTO_MS: 7000,           // progress bar duration in milliseconds
+    SHOW_ONCE: false,        // true = once per visitor
+    STORAGE_KEY: "crl_intro_seen",
+    EVENT: "crl:closed"
+  };
+  /* ============================================ */
+  if (window.crlGate) {   // pasted or run twice: drop the extra copy
+    Array.prototype.forEach.call(document.querySelectorAll(".crl-gate"), function (el) { if (el !== window.crlGate.el) el.remove(); });
+    return;
+  }
+  var gate = document.querySelector(".crl-gate");
+  if (!gate) return;
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var bar = gate.querySelector(".crl-bar");
+  var main = gate.querySelector(".crl-main");
+  var open = false, busy = false, timers = [], inerted = [], audio = null, soundBtn = null, lastFocus = null;
+  function $(name) { return gate.querySelector('[data-crl="' + name + '"]'); }
+  $("brand").textContent = CONFIG.BRAND;
+  $("tagline").textContent = CONFIG.TAGLINE;
+  $("sign").textContent = CONFIG.SIGNATURE;
+  $("footer").textContent = CONFIG.FOOTER;
+  $("logo").textContent = CONFIG.BRAND;
+  if (CONFIG.LOGO_URL) {
+    var img = new Image();
+    img.alt = CONFIG.BRAND;
+    img.onerror = function () { $("logo").textContent = CONFIG.BRAND; };
+    img.src = CONFIG.LOGO_URL;
+    $("logo").textContent = "";
+    $("logo").appendChild(img);
+  }
+  gate.querySelector(".crl-music").hidden = !CONFIG.MUSIC_URL;
+  function seen(save) {
+    try {
+      if (save) localStorage.setItem(CONFIG.STORAGE_KEY, "1");
+      return localStorage.getItem(CONFIG.STORAGE_KEY) === "1";
+    } catch (e) { return false; }
+  }
+  function announce(reason) {
+    function fire() {
+      window.crlGate.closed = true;
+      window.dispatchEvent(new CustomEvent(CONFIG.EVENT, { detail: { reason: reason, sound: reason === "sound", calm: reason === "calm" } }));
+    }
+    // wait for the rest of the page so later scripts can listen
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fire);
+    else setTimeout(fire, 0);
+  }
+  function finish(reason) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    gate.hidden = true;
+    open = busy = false;
+    root.classList.remove("crl-lock");
+    inerted.forEach(function (el) { el.inert = false; });
+    inerted = [];
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    announce(reason);
+  }
+  function close(reason) {
+    if (!open || busy) return;
+    busy = true;
+    timers.forEach(clearTimeout);
+    if (CONFIG.SHOW_ONCE) seen(true);
+    root.classList.toggle("crl-calm", reason === "calm");
+    if (reason === "sound") playMusic();
+    if (reduce.matches) return finish(reason);
+    if (reason === "calm") {
+      gate.classList.add("crl-fading");
+      timers = [setTimeout(function () { finish(reason); }, 650)];
+      return;
+    }
+    gate.classList.add("crl-wiping");
+    timers = [
+      setTimeout(function () { gate.classList.add("crl-leaving"); }, 750),
+      setTimeout(function () { finish(reason); }, 1600)
+    ];
+  }
+  function show() {
+    if (open || reduce.matches) return;
+    gate.hidden = true;
+    gate.classList.remove("crl-wiping", "crl-leaving", "crl-fading");
+    bar.style.animation = "none";
+    gate.hidden = false;   // re-displaying restarts the CSS sequence
+    open = true;
+    busy = false;
+    root.classList.add("crl-lock");
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== gate && !el.inert) { el.inert = true; inerted.push(el); }
+    });
+    main.focus({ preventScroll: true });
+    if (CONFIG.AUTO_MODE) {
+      void bar.offsetWidth;
+      bar.style.animation = "crl-fill " + CONFIG.AUTO_MS + "ms linear forwards";
+      timers = [setTimeout(function () { close("auto"); }, CONFIG.AUTO_MS)];
+    }
+  }
+  function playMusic() {
+    if (!audio) { audio = new Audio(CONFIG.MUSIC_URL); audio.loop = true; }
+    if (!soundBtn) {
+      soundBtn = document.createElement("button");
+      soundBtn.type = "button";
+      soundBtn.className = "crl-sound";
+      soundBtn.addEventListener("click", function () {
+        if (audio.paused) audio.play(); else audio.pause();
+        soundBtn.textContent = audio.paused ? "Sound on" : "Sound off";
+      });
+      document.body.appendChild(soundBtn);
+    }
+    soundBtn.textContent = "Sound off";
+    var p = audio.play();
+    if (p) p.catch(function () { soundBtn.textContent = "Sound on"; });
+  }
+  window.crlGate = { el: gate, closed: false, replay: function () { lastFocus = document.activeElement; show(); }, close: function () { close("skip"); } };
+  gate.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-crl-exit]");
+    if (btn) close(btn.getAttribute("data-crl-exit"));
+  });
+  gate.addEventListener("touchmove", function (e) { if (e.touches.length === 1) e.preventDefault(); }, { passive: false });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".crl-replay")) { e.preventDefault(); window.crlGate.replay(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!open) return;
+    if (e.key === "Escape") { e.preventDefault(); close("skip"); return; }
+    if (e.key !== "Tab") return;
+    var items = Array.prototype.filter.call(gate.querySelectorAll("button"), function (b) { return !b.hidden; });
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
+  var failsafeFired = getComputedStyle(gate).visibility === "hidden";
+  gate.classList.add("crl-js");
+  if (failsafeFired) return finish("failsafe");
+  if (reduce.matches) return finish("reduced-motion");
+  if (CONFIG.SHOW_ONCE && seen()) return finish("seen");
+  function start() {
+    document.body.appendChild(gate);   // escapes page-builder wrappers
+    show();
+  }
+  // hide the rest of the page only once it has all been parsed
+  root.classList.add("crl-lock");
+  open = true;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { if (!gate.hidden && !busy) { open = false; start(); } });
+  } else { open = false; start(); }
+})();
+</script>
